@@ -1,0 +1,4 @@
+# Python dependencies for the experiment/ scripts (Python 3.10+).
+requests
+numpy
+scipy
