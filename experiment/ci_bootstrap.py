@@ -211,8 +211,7 @@ def main():
                 L.append(f"- {m}-{s}：Core={np.mean(xs):.3f} Per={np.mean(ys):.3f}（Δ95%CI=[{lo_d:+.3f},{hi_d:+.3f}]），"
                          f"p_t={p:.4f}（Holm p={ph:.4f}），Wilcoxon p={pw:.4f}，dz={dz:.2f}，n={len(xs)}")
 
-    L.append("\n> 解读建议：F1 中 Qwen A>B 在 Holm 校正后仍显著则强结论；F3 全组合显著。"
-             "报告时给 Δ95%CI 与 dz，p 注明未校正/Holm 两列，避免多重比较质疑。")
+    L.append("\n> 统计口径：p 值并列出未校正与 Holm 校正两列；Δ95%CI 与 dz 一并报告。")
     out = config.RESULTS_DIR / "eval" / "statistics_ci.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(L) + "\n", encoding="utf-8")

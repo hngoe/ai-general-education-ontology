@@ -145,10 +145,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--doc", default="", help="只看含该子串的文档")
     ap.add_argument("--one", default="", help="单结果文件路径：输出该文件 FP/FN 明细")
-    ap.add_argument("--dir", default="", help="结果目录（默认 data/results；可指定其他归档目录）")
+    ap.add_argument("--dir", default="", help="结果目录（默认 data/results；可比对归档如 calib_v01）")
     ap.add_argument("--models", default="", help="只看这些模型，逗号分隔（如 deepseek,glm）")
     ap.add_argument("--heldout", action="store_true",
-                    help="held-out 独立集评测：gold 读 data/held_out/heldout_gold_concepts.csv（人工标注），结果读 data/results_heldout")
+                    help="held-out 独立集评测：gold 读 data/held_out/heldout_gold_concepts_annotated.csv（人工标注），结果读 data/results_heldout")
     args = ap.parse_args()
     gs = GsData()
     if args.heldout:
@@ -276,7 +276,7 @@ def load_heldout_gold(gs, heldout_dir):
     present=y 的概念 → 该文档 gold 槽位集合；is_new_concept=y → 开放集新概念名列表。
     与 anchor_slots 不同，这里 gold 来自人工逐文档判断，不是子串匹配。
     """
-    gold_csv = Path(heldout_dir) / "heldout_gold_concepts.csv"
+    gold_csv = Path(heldout_dir) / "heldout_gold_concepts_annotated.csv"
     gold_by = defaultdict(set)
     new_by = defaultdict(list)
     if not gold_csv.exists():
@@ -345,15 +345,15 @@ def run_heldout(args, gs):
     results_dir = Path(args.dir) if args.dir else Path(config.HELDOUT_RESULTS_DIR)
     gold_by, new_by = load_heldout_gold(gs, heldout_dir)
     if not gold_by:
-        sys.exit("[eval] heldout_gold_concepts.csv 为空或不存在：data/held_out/heldout_gold_concepts.csv")
+        sys.exit("[eval] heldout_gold_concepts_annotated.csv 为空或不存在：data/held_out/heldout_gold_concepts_annotated.csv")
     results = load_results(results_dir)
     if not results:
         sys.exit(f"[eval] No held-out results under {results_dir}/*.json. Run:"
                  f"python experiment/run_experiment.py --heldout --models deepseek,glm,qwen")
     groups = sorted({(m, s) for (m, s, _) in results})
     lines = ["# Held-out 独立集评测（人工文档级 gold）\n",
-             "> gold 来自 `data/held_out/heldout_gold_concepts.csv`（人工标注 present 概念），"
-             "**不再**使用 `anchor_slots` 子串匹配。旧 19 份同源结果为 in-corpus reference。\n"]
+             "> gold 来自 `data/held_out/heldout_gold_concepts_annotated.csv`（人工标注 present 概念）；"
+             "文档锚定采用人工标注。\n"]
     table = []
     for (model, strategy) in groups:
         rows = [(m, s, doc) for (m, s, doc) in results if (m, s) == (model, strategy)]

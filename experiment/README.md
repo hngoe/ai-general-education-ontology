@@ -59,7 +59,7 @@ Output: `results/{model}_{strategy}_{doc}.json` + `manifest.jsonl` (calls / retr
 
 ## Evaluation conventions
 
-1. Relation gold = the main relation set `golden_relations.csv` (75 four-type relations). The extended set
+1. Relation gold = the main relation set `golden_relations.csv` (74 four-type relations). The extended set
    `golden_relations_extended.csv` is **not** used for evaluation, only for OWL construction.
 2. Concept gold = all 131 concepts; equivalent/near-synonym groups are merged into slots at the matching layer
    (any hit counts once).

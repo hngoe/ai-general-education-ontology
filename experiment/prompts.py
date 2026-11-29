@@ -35,7 +35,7 @@ PROMPT_VERSION = "v0.2"   # version recorded with the result files
 
 # 概念粒度与去噪（A 与 B1 共用）
 CONCEPT_CLEAN = """概念去噪与粒度：
-- 具体产品/模型品牌名（如 DeepSeek、豆包、Kimi、ChatGPT）若仅作为教学举例出现，不作为独立概念；
+- 具体产品/模型品牌名（如 DeepSeek、豆包、Kimi、CivilGPT）若仅作为教学举例出现，不作为独立概念；
 - 同一知识点的紧密细分变体（如同一模糊推理算法的 三I/泛三I/泛五I 等实现）若文本未分别单列为独立讲授单元，只收一个代表性条目；
 - 只收可作为独立讲授单元的课程级知识点/术语。"""
 

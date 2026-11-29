@@ -74,7 +74,7 @@ class GsData:
         for s in self.slots:
             for mid in s["member_ids"]:
                 self.concept_id2slot[mid] = s["slot_id"]
-        # 主关系（75 条 4 型）载入备用
+        # 主关系（74 条 4 型）载入备用
         self.main_relations = self._load_main_relations()
 
     @staticmethod

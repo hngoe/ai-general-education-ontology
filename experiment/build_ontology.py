@@ -15,7 +15,7 @@ Design:
 - is-a（主 37 + 扩展 is-a 13）→ rdfs:subClassOf（含环检测，成环边跳过并记录）；
 - equivalent（扩展 4 对）→ owl:equivalentClass；
 - part-of/prerequisite/applied-in（主+扩展）与 based-on/operates-on/overlapsWith → 对象属性断言；
-  overlapsWith 为软语义（注释说明，不进入一致性关键推理叙事）；
+  overlapsWith 为软语义（注释说明，不参与一致性推理）；
 - 注解：rdfs:label(zh)、rdfs:comment=定义、:gsId、:frequencyTier、:decisionType。
 
 输出：ontology/ai_general_education.owl（RDF/XML）。
@@ -35,7 +35,7 @@ OUT_DIR = ROOT / "ontology"
 NO_INVERSE = "--no-inverse" in sys.argv
 OUT = OUT_DIR / ("ai_general_education_elk.owl" if NO_INVERSE else "ai_general_education.owl")
 
-BASE = "https://github.com/hngoe/ai-general-education-ontology/"
+BASE = "http://example.org/ai-general-education/"
 
 LEVEL_TOP = {
     "A总论": "T1", "C技术/范式": "T2", "F素养能力": "T3",
@@ -77,6 +77,11 @@ def main():
                         "def": (r.get("definition") or "").strip(),
                         "tier": (r.get("frequency_tier") or "Peripheral").strip(),
                         "decision": (r.get("decision_type") or "").strip()}
+
+    # 拼写/命名变体合并（C4）：primary 吸收 alt 名作 skos:altLabel，alt 不再单独成类。
+    # 真语义等价 科技向善(167)↔智能向善(118) 保留 owl:equivalentClass。
+    MERGE = {"112": "113", "168": "169", "187": "188"}  # primary -> alt(拼写变体)
+    alt_of = {v: k for k, v in MERGE.items()}
 
     # ---------------- 收集断言 ----------------
     sub_of = []      # (child, parent) 概念级 is-a
@@ -150,7 +155,8 @@ def main():
     L.append('<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
              'xmlns:owl="http://www.w3.org/2002/07/owl#" '
              'xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" '
-             'xmlns:xsd="http://www.w3.org/2001/XMLSchema#">')
+             'xmlns:xsd="http://www.w3.org/2001/XMLSchema#" '
+             'xmlns:skos="http://www.w3.org/2004/02/skos/core#">')
     L.append('  <owl:Ontology rdf:about="' + BASE + '">')
     L.append('    <rdfs:comment xml:lang="zh">高校人工智能通识教育领域本体（金标准骨架版）。'
              '由 golden_concepts_tiered / golden_relations / golden_relations_extended 程序化生成，'
@@ -169,24 +175,39 @@ def main():
     # 顶层类
     for t in sorted(TOP_LABEL):
         L.append(cls(t, TOP_LABEL[t], "领域顶层类（由 GS concept_level 分组映射，可在 Protégé 内调整）。"))
+    # 顶层类两两 disjoint（仅主 OWL；EL 副本不加，以保持 OWL 2 EL profile）
+    if not NO_INVERSE:
+        tops = sorted(TOP_LABEL)
+        for i in range(len(tops)):
+            for j in range(i + 1, len(tops)):
+                L.append(f'  <owl:Class rdf:about="{BASE}{tops[i]}">')
+                L.append(f'    <owl:disjointWith rdf:resource="{BASE}{tops[j]}"/>')
+                L.append('  </owl:Class>')
     # 中层 level 类 + 挂到顶层
     for lvl in LEVEL_LOCAL:
         L.append(cls(LEVEL_LOCAL[lvl], LEVEL_LABEL[lvl],
                      f"GS concept_level 中层类（{lvl}）。",
                      f'    <rdfs:subClassOf rdf:resource="{BASE}{LEVEL_TOP[lvl]}"/>\n'))
-    # 概念类：挂 level + 注解
+    # 概念类：挂 level + 注解（拼写变体 alt 并入 primary 为 altLabel）
     for cid in sorted(concept, key=int):
+        if cid in alt_of:
+            continue
         c = concept[cid]
         comment = (c["def"] or "（无定义）") + f"｜GS {cid}｜分层 {c['tier']}｜{c['decision']}"
-        L.append(cls(f"C{cid}", c["name"], comment,
-                     f'    <rdfs:subClassOf rdf:resource="{BASE}{LEVEL_LOCAL[c["level"]]}"/>\n'))
+        extra = f'    <rdfs:subClassOf rdf:resource="{BASE}{LEVEL_LOCAL[c["level"]]}"/>\n'
+        alt_id = MERGE.get(cid)
+        if alt_id and alt_id in concept:
+            extra += f'    <skos:altLabel xml:lang="zh">{esc(concept[alt_id]["name"])}</skos:altLabel>\n'
+        L.append(cls(f"C{cid}", c["name"], comment, extra))
     # is-a
     for a, b in keep:
         L.append(f'  <owl:Class rdf:about="{BASE}C{a}">')
         L.append(f'    <rdfs:subClassOf rdf:resource="{BASE}C{b}"/>')
         L.append('  </owl:Class>')
-    # equivalent
+    # equivalent（仅保留真语义等价；拼写变体已合并为 altLabel）
     for a, b in equiv:
+        if a in alt_of or b in alt_of:
+            continue
         if a in concept and b in concept:
             L.append(f'  <owl:Class rdf:about="{BASE}C{a}">')
             L.append(f'    <owl:equivalentClass rdf:resource="{BASE}C{b}"/>')
@@ -234,9 +255,9 @@ def main():
 
     # ---------------- 结构自检报告 ----------------
     print(f"[owl] 写入 {OUT}")
-    print(f"  概念类: {len(concept)}  中层类: {len(LEVEL_LOCAL)}  顶层类: {len(TOP_LABEL)}")
+    print(f"  概念类: {len(concept) - len(alt_of)}（合并 {len(alt_of)} 个拼写变体）  中层类: {len(LEVEL_LOCAL)}  顶层类: {len(TOP_LABEL)}")
     print(f"  is-a 断言: {len(keep)} (丢弃 {len(dropped)})   dropped={dropped[:6]}")
-    print(f"  equivalent: {len(equiv)}")
+    print(f"  equivalent: {len(equiv) - len(MERGE)}（拼写变体已合并）")
     total_rel = sum(len(v) for k, v in props.items() if k != "standalone")
     print(f"  非层次对象属性断言: {total_rel}   by-type: "
           + ", ".join(f"{k}={len(v)}" for k, v in sorted(props.items()) if k != "standalone"))

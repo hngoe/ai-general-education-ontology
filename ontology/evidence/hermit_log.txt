@@ -1,10 +1,10 @@
-INFO  16:06:06  ------------------------------- Running Reasoner -------------------------------
-   INFO  16:06:06  Pre-computing inferences:
-   INFO  16:06:06      - class hierarchy
-   INFO  16:06:06      - object property hierarchy
-   INFO  16:06:06      - data property hierarchy
-   INFO  16:06:06      - class assertions
-   INFO  16:06:06      - object property assertions
-   INFO  16:06:06      - same individuals
-   INFO  16:06:06  Ontologies processed in 92 ms by HermiT
-   INFO  16:06:06  
+INFO  17:26:39  ------------------------------- Running Reasoner -------------------------------
+   INFO  17:26:39  Pre-computing inferences:
+   INFO  17:26:39      - class hierarchy
+   INFO  17:26:39      - object property hierarchy
+   INFO  17:26:39      - data property hierarchy
+   INFO  17:26:39      - class assertions
+   INFO  17:26:39      - object property assertions
+   INFO  17:26:39      - same individuals
+   INFO  17:26:39  Ontologies processed in 241 ms by HermiT
+   INFO  17:26:39  

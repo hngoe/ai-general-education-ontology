@@ -1,6 +1,6 @@
-﻿concept_id,concept_name,concept_level,definition,decision_type,doc_count,notes,adjudication_reason,doc_count_syllabi,frequency_tier
+concept_id,concept_name,concept_level,definition,decision_type,doc_count,notes,adjudication_reason,doc_count_syllabi,frequency_tier
 110,智能,A总论,人类智能的概念与特征，人工智能研究的出发点,strict_bothY,,第1章1.1你了解人类的智能吗,,19,Core
-21,人工智能,A总论,使机器模拟、延伸和扩展人类智能的理论、方法、技术及应用系统,strict_bothY,"9,10","框架来源:artificial intelligence|第1章1.2人工智能的定义与图灵测试|语料: 人工智能的基本概念与发展历程|语料: 交大""第一章绪论：人工智能的历史发展、主要应用""；各校均设通识模块",,19,Core
+21,人工智能,C技术/范式,使机器模拟、延伸和扩展人类智能的理论、方法、技术及应用系统,strict_bothY,"9,10","框架来源:artificial intelligence|第1章1.2人工智能的定义与图灵测试|语料: 人工智能的基本概念与发展历程|语料: 交大""第一章绪论：人工智能的历史发展、主要应用""；各校均设通识模块",,19,Core
 63,图灵测试,A总论,检测机器能否表现出人类智能的经典判据与测试方法,strict_bothY,1,"第1章1.2.3|语料: 东南""机器能思考吗？图灵测试；2024年GPT-4以54%胜率通过""",,1,Peripheral
 103,数据挖掘,C技术/范式,从大规模数据中自动提取模式与知识的技术,strict_bothY,,框架来源:data mining|第8章8.3,,0,Peripheral
 104,数据标注,C技术/范式,对训练数据标注须制定规则、评估质量并培训人员的规范,adjudicated_Y,,制定清晰、具体、可操作的标注规则，开展数据标注质量评估,数据要素常识点，通识可讲其作用与质量影响,0,Peripheral
@@ -66,7 +66,7 @@
 94,搜索策略,C技术/范式,在问题状态空间中寻找解的智能搜索方法知识单元,strict_bothY,,第4章搜索策略,,0,Peripheral
 95,搜索算法,C技术/范式,在问题空间中搜索解路径的算法,strict_bothY,,框架来源:search algorithms,,3,Peripheral
 185,自动驾驶,D任务与应用,车辆自主完成环境感知规划决策与行驶控制的技术,strict_bothY,1,框架来源:autonomous driving 原文亦称无人驾驶|语料: 5.4无人驾驶汽车,,4,Common
-40,人脸识别,D任务与应用,人脸识别：机器也认识你,strict_bothY,4,语料: 人脸识别：机器也认识你,,5,Common
+40,人脸识别,C技术/范式,人脸识别：机器也认识你,strict_bothY,4,语料: 人脸识别：机器也认识你,,5,Common
 92,推荐系统,D任务与应用,依据用户数据与行为自动推送个性化内容的算法系统,strict_bothY,1,框架来源:recommendation systems|语料: 个性化推荐：主动满足你的需求,,1,Peripheral
 132,模型训练,E工具产品,以数据调整模型参数使其获得完成特定任务能力的过程,strict_bothY,,框架来源:含训练/验证/测试环节,,1,Peripheral
 201,训练数据,E工具产品,用于训练机器学习模型的标注或基准数据集及其管理要求,strict_bothY,,训练数据是指被用于训练机器学习模型的标注或者基准数据集,,0,Peripheral
@@ -123,7 +123,7 @@
 70,大数据,I数据资源,海量多样快速产生且需新型处理技术的数据集合与资源,strict_bothY,4,框架来源:big data|语料: 大数据助力人工智能；大数据技术,,8,Core
 143,混合增强智能,J前沿方向,人机协同共融、相互增强的智能形态,strict_bothY,,框架来源:hybrid-augmented intelligence 含人在回路,,0,Peripheral
 178,群体智能,J前沿方向,大量个体通过协同与交互涌现的集体智能,adjudicated_Y,2,"框架来源:swarm intelligence 含群智计算|语料: 合工大""第三讲 群体智能…粒子群优化算法""；西电""群智能算法""",教材第6章群体智能设独立单元,1,Peripheral
-184,自主智能系统,J前沿方向,无需人在回路、可自主感知决策与行动的系统,strict_bothY,,框架来源:autonomous systems 含智能无人系统,,0,Peripheral
+184,自主智能系统,C技术/范式,无需人在回路、可自主感知决策与行动的系统,strict_bothY,,框架来源:autonomous systems 含智能无人系统,,0,Peripheral
 208,跨媒体智能,J前沿方向,面向文本图像音频视频等跨媒体信息的统一感知与推理,strict_bothY,,框架来源:cross-media intelligence 亦称跨媒体感知计算,,0,Peripheral
 47,具身智能,J前沿方向,第5章具身智能机器人与应用,strict_bothY,1,"语料: 第5章具身智能机器人与应用|语料: 合工大""第七讲 具身智能…硬件本体、仿真环境、软件算法三大要素""",,2,Peripheral
 16,个性化学习,K教育应用,依据学习者差异定制内容路径的因材施教方式,adjudicated_Y,,框架来源:personalized learning|实现人工智能驱动的大规模因材施教,学生用AI于学习的学生视角能力,1,Peripheral

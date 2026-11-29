@@ -31,7 +31,6 @@ source_concept_id,source_concept,relation_type,target_concept_id,target_concept,
 189,自然语言理解,is-a,187,自然语言处理,定义:NLU是NLP核心子领域,high,复核保留
 204,语音识别,is-a,203,语音处理,语料:语音识别是语音处理的识别任务,high,复核保留
 207,超人工智能,is-a,212,通用人工智能（AGI）,补漏High:AI分级,high,补漏
-21,人工智能,is-a,110,智能,定义:人工智能是对人类智能的模拟与延伸,high,复核保留
 212,通用人工智能（AGI）,is-a,82,强人工智能,补漏High:AI分级,high,补漏
 222,预训练,is-a,132,模型训练,复核:预训练是模型训练方式,high,复核修改
 40,人脸识别,is-a,150,生物特征识别,语料:人脸识别是生物特征识别方式,high,复核保留

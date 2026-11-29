@@ -6,7 +6,7 @@
 
 ## What you are auditing
 
-The study team built a benchmark of **131 concepts** and **75 typed relations** meant to represent what
+The study team built a benchmark of **131 concepts** and **74 typed relations** meant to represent what
 Chinese university AI **general-education** (通识) courses actually teach. The team screened 222
 candidate concepts; 131 were **kept**, 91 were **excluded**. We ask you to independently judge a
 random sample of **kept**, **excluded**, and **relation** items, so we can report inter-rater agreement.

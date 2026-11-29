@@ -10,7 +10,7 @@ This file maps the released materials to the manuscript's data-availability comm
 | Corpus text checksums (SHA-256) | `data/corpus_checksums.sha256` |
 | Candidate pool (222 items) | `data/gold_standard/candidate_pool_v3_clean.csv` |
 | Gold-standard concepts (131, tier/level/doc_count) | `data/gold_standard/golden_concepts_tiered.csv` |
-| Main relation set (75) | `data/gold_standard/golden_relations.csv` |
+| Main relation set (74) | `data/gold_standard/golden_relations.csv` |
 | Extended relation set (43 + 1 standalone node) | `data/gold_standard/golden_relations_extended.csv` |
 | Screening guideline (v2) | `data/gold_standard/screening_guideline_v2.md` |
 | Screening records (authors A/B) | `data/gold_standard/screening_full/fullscreen_author{A,B}_done.csv` |
